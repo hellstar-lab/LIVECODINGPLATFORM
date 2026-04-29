@@ -1,0 +1,26 @@
+FROM ubuntu:22.04
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install all language runtimes + compilers in one layer
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    nodejs \
+    npm \
+    default-jdk \
+    gcc \
+    g++ \
+    golang-go \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create a non-root user; /tmp is already world-writable (sticky bit) so no chown needed
+RUN useradd -m --no-log-init coderunner
+
+# GOPATH must be writable by coderunner; /tmp is used at runtime via GOPATH=/tmp env var
+# in the executor scripts, so no static GOPATH setup needed here.
+
+WORKDIR /tmp
+USER coderunner
+
+# Default CMD keeps image runnable for smoke-tests but real use is per-request containers
+CMD ["sh", "-c", "echo 'docker-executor ready' && exit 0"]

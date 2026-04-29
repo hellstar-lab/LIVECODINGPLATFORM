@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- yeh standard HTML5 doctype hai — browser ko batata hai ki yeh HTML5 document hai -->
+<html lang="en">
+  <!-- lang="en" — screen readers aur SEO ke liye language set ki -->
+  <head>
+    <meta charset="UTF-8" />
+    <!-- charset UTF-8 — special characters aur emojis support ke liye -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>⌨️</text></svg>" />
+    <!-- favicon — browser tab mein icon dikhega -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport — mobile responsive banane ke liye zaroori -->
+    <title>Live Coding Platform</title>
+    <!-- title — browser tab mein yeh naam dikhega -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- yeh div React ka target hai — React poori app yahan inject kar dega -->
+    <!-- index.tsx mein document.getElementById("root") yahi dhundha tha -->
+
+    <script type="module" src="/src/index.tsx"></script>
+    <!-- Vite ka entry point — yahan se React app start hogi -->
+    <!-- type="module" — ES Modules use kar rahe hain -->
+  </body>
+</html>

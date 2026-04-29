@@ -1,0 +1,31 @@
+# Maven
+backend/target/
+backend/.mvn/
+*.jar
+*.war
+app.jar
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# Environment secrets
+.env
+.env.render
+backend/.env.render
+**/.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git nested repos — exclude their .git dirs to avoid submodule issues
+backend/.git
+frontend/.git

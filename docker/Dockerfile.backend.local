@@ -1,0 +1,26 @@
+FROM eclipse-temurin:17-jre-jammy
+WORKDIR /app
+# Install Docker CLI so TerminalHandler can run `docker run -i ...`
+RUN apt-get update -qq \
+ && apt-get install -y --no-install-recommends ca-certificates curl gnupg \
+ && install -m 0755 -d /etc/apt/keyrings \
+ && curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg \
+ && chmod a+r /etc/apt/keyrings/docker.gpg \
+ && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu jammy stable" \
+    > /etc/apt/sources.list.d/docker.list \
+ && apt-get update -qq \
+ && apt-get install -y --no-install-recommends docker-ce-cli \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
+# GID 0 (root group) matches the docker.sock ownership on macOS Docker Desktop
+# so appuser can read/write the socket without running as root user.
+RUN groupadd -r appgroup \
+ && useradd -r -g appgroup -G root appuser
+USER appuser
+# Copy the pre-built JAR (built locally with mvnw package -DskipTests)
+COPY app.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", \
+  "-XX:+UseContainerSupport", \
+  "-XX:MaxRAMPercentage=75.0", \
+  "-Djava.security.egd=file:/dev/./urandom", \
+  "-jar", "app.jar"]

@@ -1,0 +1,15 @@
+/* polish.css — intentionally minimal; all core styles live in App.css / components.css */
+/* Override only what needs fine-tuning after base styles are applied */
+
+/* Ensure monaco editor inherits height properly in Safari */
+.monaco-wrapper > div { height: 100% !important; }
+
+/* Smooth transitions on interactive elements */
+button { transition: opacity 0.15s, background 0.15s, transform 0.1s, color 0.15s, border-color 0.15s; }
+
+/* Focus ring reset — we handle focus styles per-component */
+button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+input:focus-visible { outline: none; }
+
+/* Prevent text selection flicker on rapid clicks */
+.run-button, .send-btn, .auth-tab, .join-btn { user-select: none; }
